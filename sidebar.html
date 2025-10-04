@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Argo CD Helper</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Argo CD Helper</h1>
+      <p class="subtitle">Quality-of-life improvements for Argo CD</p>
+    </header>
+
+    <div class="status">
+      <div id="argoDetected" class="status-indicator">
+        <span class="dot"></span>
+        <span class="text">Detecting Argo CD...</span>
+      </div>
+    </div>
+
+    <section class="feature-section">
+      <h2>Auto-Delete</h2>
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="autoDelete" class="feature-label">
+            <span class="feature-title">Auto-confirm deletions</span>
+            <span class="feature-description">Automatically fills in confirmation text when deleting resources</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="autoDelete">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section">
+      <h2>Quick Actions</h2>
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="quickSync" class="feature-label">
+            <span class="feature-title">Quick sync shortcuts</span>
+            <span class="feature-description">Add keyboard shortcuts for sync operations</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="quickSync">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="autoRefresh" class="feature-label">
+            <span class="feature-title">Auto-refresh app status</span>
+            <span class="feature-description">Automatically refresh application status every 30s</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="autoRefresh">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section">
+      <h2>UI Enhancements</h2>
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="highlightOutOfSync" class="feature-label">
+            <span class="feature-title">Highlight out-of-sync apps</span>
+            <span class="feature-description">Add visual emphasis to applications that are out of sync</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="highlightOutOfSync">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="compactView" class="feature-label">
+            <span class="feature-title">Compact view mode</span>
+            <span class="feature-description">Reduce padding and spacing for more content on screen</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="compactView">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="copyResourceNames" class="feature-label">
+            <span class="feature-title">Copy resource names</span>
+            <span class="feature-description">Add copy buttons next to resource and app names</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="copyResourceNames">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="showFailingLogs" class="feature-label">
+            <span class="feature-title">Show failing resources</span>
+            <span class="feature-description">Display panel with failing resources on main page</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="showFailingLogs">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="letterNavigation" class="feature-label">
+            <span class="feature-title">Letter navigation</span>
+            <span class="feature-description">Press A-Z to quickly navigate to resources in app view</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="letterNavigation">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-section">
+      <h2>Custom Actions</h2>
+      <div class="feature-item">
+        <div class="feature-header">
+          <label for="customActions" class="feature-label">
+            <span class="feature-title">Enable custom action sequences</span>
+            <span class="feature-description">Trigger with Ctrl+Shift+X on any app page</span>
+          </label>
+          <label class="switch">
+            <input type="checkbox" id="customActions">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section id="customActionsConfig" class="feature-section" style="display: none;">
+      <h2>Configure Actions</h2>
+      <div class="config-panel">
+        <div class="config-header">
+          <label for="appNameInput">Application Name:</label>
+          <input type="text" id="appNameInput" placeholder="e.g., ignition" class="text-input">
+        </div>
+
+        <div id="actionsContainer" class="actions-container">
+          <!-- Actions will be added here dynamically -->
+        </div>
+
+        <div class="button-group">
+          <button id="addActionBtn" class="btn btn-primary">+ Add Action</button>
+          <button id="saveSequenceBtn" class="btn btn-success">Save Sequence</button>
+          <button id="deleteSequenceBtn" class="btn btn-danger">Delete Sequence</button>
+        </div>
+
+        <div class="saved-sequences">
+          <h3>Saved Sequences</h3>
+          <div id="savedSequencesList"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="version">v1.0.0</div>
+    </footer>
+  </div>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>
