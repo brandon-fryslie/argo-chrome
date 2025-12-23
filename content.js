@@ -118,8 +118,8 @@ function handleDeleteDialog(node) {
   if (!possibleModal) return;
 
   // Check if this looks like a delete confirmation modal
-  const hasDeleteButton = possibleModal.querySelector('button')?.textContent.toLowerCase().includes('delete');
-  const hasConfirmInput = possibleModal.querySelector('input[type="text"]');
+  const hasDeleteButton = possibleModal.querySelector('button')?.textContent.toLowerCase().includes('ok');
+  const hasConfirmInput = possibleModal.querySelector('input.argo-field');
   const modalText = possibleModal.textContent?.toLowerCase() || '';
   const isDeleteModal = modalText.includes('delete') || modalText.includes('remove');
 
@@ -132,7 +132,7 @@ function handleDeleteDialog(node) {
 
 function autoFillDeleteConfirmation(modal) {
   // Find the input field
-  const input = modal.querySelector('input[type="text"]');
+  const input = modal.querySelector('input.argo-field');
   if (!input) return;
 
   // Find what text needs to be entered (usually shown in the modal)
